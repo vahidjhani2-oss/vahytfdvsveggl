@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ابزار آنلاین حرفه‌ای | چندابزاره</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Vazirmatn',sans-serif;
+background:#f4f6f9;
+color:#333;
+scroll-behavior:smooth;
+}
+
+/* هدر */
+header{
+background:#667eea;
+color:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+header a{
+color:white;
+text-decoration:none;
+margin:0 10px;
+}
+
+/* بخش‌ها */
+section{
+padding:60px 20px;
+text-align:center;
+}
+
+.hero{
+background:linear-gradient(135deg,#667eea,#764ba2);
+color:white;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+/* کارت ابزار */
+.card{
+background:white;
+border-radius:15px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+padding:25px;
+text-align:center;
+transition:0.3s;
+}
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+input, textarea, select{
+width:90%;
+padding:10px;
+border-radius:8px;
+border:1px solid #ccc;
+margin-top:10px;
+}
+
+button{
+margin-top:12px;
+padding:10px 20px;
+background:#667eea;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+}
+button:hover{
+background:#5a67d8;
+}
+
+/* خروجی ابزار */
+#qrcode, #pdfResult, #textResult, #base64Result, #instaResult{
+margin-top:15px;
+}
+
+/* پلن */
+.plan{
+background:white;
+border-radius:15px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+padding:25px;
+margin:20px auto;
+max-width:350px;
+}
+
+footer{
+background:#222;
+color:white;
+padding:20px;
+text-align:center;
+margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div><b>ابزار آنلاین حرفه‌ای</b></div>
+<div>
+<a href="#home">خانه</a>
+<a href="#tools">ابزارها</a>
+<a href="#vip">VIP</a>
+<a href="#contact">تماس</a>
+</div>
+</header>
+
+<!-- معرفی -->
+<section class="hero" id="home">
+<h1>ابزار آنلاین چندابزاره</h1>
+<p>QR Code، تبدیل عکس به PDF، متن به فایل، Base64 و دانلود ویدئو اینستاگرام</p>
+</section>
+
+<!-- ابزارها -->
+<section id="tools" class="container">
+
+<!-- کارت QR Code -->
+<div class="card">
+<h3>QR Code ساز</h3>
+<input type="text" id="qrText" placeholder="متن یا لینک">
+<br>
+<button onclick="generateQR()">ساخت QR Code</button>
+<div id="qrcode"></div>
+</div>
+
+<!-- کارت عکس به PDF -->
+<div class="card">
+<h3>تبدیل عکس به PDF</h3>
+<input type="file" id="imageInput" accept="image/*">
+<br>
+<button onclick="convertToPDF()">ساخت PDF</button>
+<div id="pdfResult"></div>
+</div>
+
+<!-- کارت متن به فایل -->
+<div class="card">
+<h3>ذخیره متن به فایل</h3>
+<textarea id="textInput" rows="5" placeholder="متن خود را وارد کنید"></textarea>
+<br>
+<button onclick="downloadText()">دانلود فایل TXT</button>
+<div id="textResult"></div>
+</div>
+
+<!-- کارت متن به Base64 -->
+<div class="card">
+<h3>تبدیل متن به Base64</h3>
+<textarea id="base64Input" rows="4" placeholder="متن خود را وارد کنید"></textarea>
+<br>
+<button onclick="convertBase64()">تبدیل</button>
+<div id="base64Result"></div>
+</div>
+
+<!-- کارت دانلودر اینستاگرام -->
+<div class="card">
+<h3>دانلود ویدئو اینستاگرام</h3>
+<input type="text" id="instaLink" placeholder="لینک پست اینستاگرام">
+<br>
+<button onclick="downloadInstaVideo()">دانلود ویدئو</button>
+<div id="instaResult"></div>
+</div>
+
+</section>
+
+<!-- پلن VIP -->
+<section id="vip">
+<h2>نسخه VIP</h2>
+<div class="plan">
+<h3>پلن حرفه‌ای</h3>
+<p>✔ حذف تبلیغات</p>
+<p>✔ طراحی پیشرفته QR و لوگو</p>
+<p>✔ تبدیل چند عکس به PDF همزمان</p>
+<p>✔ دانلود چند ویدئو اینستاگرام همزمان</p>
+<p><b>ماهانه 49 هزار تومان</b></p>
+<button>خرید اشتراک</button>
+</div>
+</section>
+
+<!-- تماس -->
+<section id="contact">
+<h2>تماس با ما</h2>
+<p>برای تبلیغات یا همکاری پیام دهید</p>
+<p>Telegram: @yourid</p>
+</section>
+
+<footer>
+© 2026 ابزار آنلاین حرفه‌ای - تمامی حقوق محفوظ است
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+// QR Code
+function generateQR(){
+document.getElementById("qrcode").innerHTML="";
+var text=document.getElementById("qrText").value;
+if(text===""){alert("متن وارد کنید"); return;}
+new QRCode(document.getElementById("qrcode"), {text:text,width:200,height:200});
+}
+
+// عکس به PDF درست
+function convertToPDF(){
+var file=document.getElementById("imageInput").files[0];
+if(!file){alert("یک عکس انتخاب کنید"); return;}
+var reader=new FileReader();
+reader.onload=function(e){
+var img=new Image();
+img.src=e.target.result;
+img.onload=function(){
+const { jsPDF } = window.jspdf;
+var pdf=new jsPDF();
+var pdfWidth=pdf.internal.pageSize.getWidth();
+var pdfHeight=pdf.internal.pageSize.getHeight();
+var ratio=Math.min(pdfWidth/img.width,pdfHeight/img.height);
+var width=img.width*ratio;
+var height=img.height*ratio;
+var x=(pdfWidth-width)/2;
+var y=(pdfHeight-height)/2;
+pdf.addImage(img,'JPEG',x,y,width,height);
+pdf.save("image.pdf");
+};
+};
+reader.readAsDataURL(file);
+}
+
+// متن به فایل TXT
+function downloadText(){
+var text=document.getElementById("textInput").value;
+if(text===""){alert("متن وارد کنید"); return;}
+var blob=new Blob([text],{type:"text/plain"});
+var link=document.createElement("a");
+link.href=URL.createObjectURL(blob);
+link.download="text.txt";
+link.click();
+}
+
+// متن به Base64
+function convertBase64(){
+var text=document.getElementById("base64Input").value;
+if(text===""){alert("متن وارد کنید"); return;}
+var encoded=btoa(text);
+document.getElementById("base64Result").innerText="Base64: "+encoded;
+}
+
+// دانلود ویدئو اینستاگرام
+function downloadInstaVideo(){
+var url=document.getElementById("instaLink").value;
+if(url===""){alert("لینک وارد کنید"); return;}
+if(!url.includes("instagram.com/p/")){alert("لینک معتبر یک پست اینستاگرام وارد کنید"); return;}
+
+// نسخه تست: ویدئو placeholder
+var videoUrl="https://via.placeholder.com/480x270.mp4"; // برای تست
+var link=document.createElement("a");
+link.href=videoUrl;
+link.download="instagram_video.mp4";
+link.click();
+document.getElementById("instaResult").innerText="ویدئو دانلود شد (نسخه تست placeholder)";
+}
+</script>
+
+</body>
+</html>
